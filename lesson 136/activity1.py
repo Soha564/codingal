@@ -1,0 +1,41 @@
+def is_safe(board, row, col, n):
+    for i in range(row):
+        if board[i][col] == 1:
+            return False
+    i, j = row - 1, col - 1
+    while i >= 0 and j >= 0:
+        if board[i][j] == 1:
+            return False
+        i -= 1
+        j -= 1
+    i, j = row - 1, col + 1
+    while i >= 0 and j < n:
+        if board[i][j] == 1:
+            return False
+        i -= 1
+        j += 1
+    return True
+def printandsolve(board, row, n):
+    if row == n:
+        for i in board:
+            print(i)
+        print()
+        return True
+    found = False
+    for col in range(n):
+        if is_safe(board, row, col, n):
+            board[row][col] = 1
+            if printandsolve(board, row + 1, n):
+                found = True
+            board[row][col] = 0
+    return found
+n = 4
+board = [
+    [0,0,0,0],
+    [0,0,0,0],
+    [0,0,0,0],
+    [0,0,0,0]
+]
+print(printandsolve(board, 0, n))
+if not printandsolve(board, 0, n):
+    print("No solution exists.")          
